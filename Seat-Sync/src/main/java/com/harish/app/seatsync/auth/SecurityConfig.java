@@ -16,6 +16,7 @@ public class SecurityConfig
 		this.manager=manager;
 	}
 	
+	@Bean
 	public SecurityFilterChain secConfig(HttpSecurity sec)
 	{
 		return sec.csrf(r->r.disable())
