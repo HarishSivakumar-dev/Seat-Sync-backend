@@ -14,6 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig
 {
 	private AuthenticationManager manager;
+	private DaoAuthenticationProvider provider;
 	
 	public SecurityConfig(AuthenticationManager manager)
 	{
@@ -35,6 +36,7 @@ public class SecurityConfig
 	public AuthenticationManager authManager(HttpSecurity sec)
 	{
 		return sec.getSharedObject(AuthenticationManagerBuilder.class)
+				  .authenticationProvider(provider)
 				  .build();
 	}
 	
