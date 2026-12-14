@@ -13,16 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig
 {
-	private AuthenticationManager manager;
-	private DaoAuthenticationProvider provider;
-	
-	public SecurityConfig(AuthenticationManager manager)
-	{
-		this.manager=manager;
-	}
 	
 	@Bean
-	public SecurityFilterChain secConfig(HttpSecurity sec)
+	public SecurityFilterChain secConfig(HttpSecurity sec, AuthenticationManager manager)
 	{
 		return sec.csrf(r->r.disable())
 				  .httpBasic(r->r.disable())
@@ -33,7 +26,7 @@ public class SecurityConfig
 	}
 	
 	@Bean
-	public AuthenticationManager authManager(HttpSecurity sec)
+	public AuthenticationManager authManager(HttpSecurity sec, DaoAuthenticationProvider provider)
 	{
 		return sec.getSharedObject(AuthenticationManagerBuilder.class)
 				  .authenticationProvider(provider)
