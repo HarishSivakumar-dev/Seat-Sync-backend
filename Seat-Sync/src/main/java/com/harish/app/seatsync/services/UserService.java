@@ -1,5 +1,8 @@
 package com.harish.app.seatsync.services;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.security.authentication.AuthenticationManager;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -8,6 +11,8 @@ import org.springframework.stereotype.Service;
 import com.harish.app.seatsync.dtos.UserLoginDto;
 import com.harish.app.seatsync.dtos.UserRegisterDto;
 import com.harish.app.seatsync.models.User;
+import com.harish.app.seatsync.models.Role;
+import com.harish.app.seatsync.repos.RoleRepo;
 import com.harish.app.seatsync.repos.UserDetailsRepo;
 
 @Service
@@ -15,10 +20,13 @@ public class UserService
 {
 	private UserDetailsRepo userDetailsRepo;
 	private AuthenticationManager manager;
+	private RoleRepo role;
 	
-	public UserService(AuthenticationManager manager)
+	public UserService(AuthenticationManager manager, UserDetailsRepo userDetailsRepo, RoleRepo role)
 	{
 		this.manager=manager;
+		this.userDetailsRepo=userDetailsRepo;
+		this.role=role;
 	}
 	
 	BCryptPasswordEncoder bc= new BCryptPasswordEncoder(10);
@@ -30,6 +38,12 @@ public class UserService
 		user.setPassword(bc.encode(dto.getPassword()));
 		user.setEmail(dto.getEmail());
 		user.setPhoneNumber(dto.getPhoneNumber());
+		
+		Role rol= role.findByRoleName("ROLE_USER");
+		
+		List<Role> ls= new ArrayList<>();
+		ls.add(rol);
+		user.setRoles(ls);
 		
 		userDetailsRepo.save(user);
 		
