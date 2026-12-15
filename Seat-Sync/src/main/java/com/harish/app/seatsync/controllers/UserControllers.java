@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.harish.app.seatsync.dtos.MatchBookDto;
 import com.harish.app.seatsync.dtos.UserLoginDto;
 import com.harish.app.seatsync.dtos.UserRegisterDto;
 import com.harish.app.seatsync.services.UserService;
@@ -33,5 +35,10 @@ public class UserControllers
 		String responseMessage= userDetailsService.loginUser(dto);
 		return ResponseEntity.ok(responseMessage);
 	}
-
+	
+	@PostMapping("/match/book")
+	public ResponseEntity<String> bookTicketForMatches(@RequestBody MatchBookDto dto)
+	{
+		return null;
+	}
 }
