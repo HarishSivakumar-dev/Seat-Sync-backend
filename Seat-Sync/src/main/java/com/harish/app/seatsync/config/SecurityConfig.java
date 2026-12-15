@@ -28,10 +28,11 @@ public class SecurityConfig
 	@Bean
 	public AuthenticationManager authManager(HttpSecurity sec, DaoAuthenticationProvider provider)
 	{
-		return sec.getSharedObject(AuthenticationManagerBuilder.class)
-				  .authenticationProvider(provider)
-				  .build();
-	}
+
+        return sec.getSharedObject(AuthenticationManagerBuilder.class)
+        		  .authenticationProvider(provider)
+        		  .build();
+    }
 	
 	@Bean
 	public DaoAuthenticationProvider authProvider(UserDetailsService userDetailsService, PasswordEncoder encoder)
