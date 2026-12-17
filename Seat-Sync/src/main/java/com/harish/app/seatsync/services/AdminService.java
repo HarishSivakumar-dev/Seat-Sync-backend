@@ -64,7 +64,7 @@ public class AdminService
 	
 	public String insertMatches()
 	{
-		Optional<Match> isMath= mr.findByStadiumAndMatchStartTimeLessThanAndMatchEndTimeGreaterThan(null, null, null);
+		Optional<Match> isMath= mr.findByStadiumAndDateAndMatchStartTimeLessThanAndMatchEndTimeGreaterThan(null, null,null, null);
 		if(isMath.isEmpty())
 		{
 			Match mt= new Match();
