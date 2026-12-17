@@ -1,5 +1,6 @@
 package com.harish.app.seatsync.models;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
@@ -21,6 +22,7 @@ public class Match
 	private String teamB;
 	private LocalDateTime matchStartTime;
 	private LocalDateTime matchEndTime;
+	private LocalDate date;
 	private String matchStatus;
 	private String bookingStatus;
 	@ManyToOne
@@ -76,7 +78,13 @@ public class Match
 	{
 		return stadium;
 	}
-	
-	
+	public LocalDate getDate()
+	{
+		return date;
+	}
+	public void setDate(LocalDate date)
+	{
+		this.date=date;
+	}
 
 }
