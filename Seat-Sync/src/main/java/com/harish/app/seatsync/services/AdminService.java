@@ -2,17 +2,22 @@ package com.harish.app.seatsync.services;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.*;
 import com.harish.app.seatsync.dtos.StadiumCreationDto;
 import com.harish.app.seatsync.dtos.StadiumDetailsResponseDto;
+import com.harish.app.seatsync.models.Match;
 import com.harish.app.seatsync.models.Stadium;
 import com.harish.app.seatsync.models.Stands;
+import com.harish.app.seatsync.repos.MatchesRepo;
 import com.harish.app.seatsync.repos.StadiumRepo;
 
 @Service
 public class AdminService
 {
 	private StadiumRepo repo; 
+	private MatchesRepo mr;
 	public AdminService(StadiumRepo repo)
 	{
 		this.repo=repo;
@@ -55,6 +60,12 @@ public class AdminService
 	{
 		Stadium std= repo.findById(id).orElseThrow();
 		return std.getStands();
+	}
+	
+	public String insertMatches()
+	{
+		Optional<Match> mat=  mr.findByStadiumAndMatchStartTimeBetween(null, null, null);
+		return "";
 	}
 
 }
