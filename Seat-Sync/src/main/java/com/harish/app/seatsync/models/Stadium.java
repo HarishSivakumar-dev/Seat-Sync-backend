@@ -18,7 +18,6 @@ public class Stadium
 	
 	private String name;
 	private String location;
-	private int capacity;
 	
 	@OneToMany(mappedBy="stadium", fetch=jakarta.persistence.FetchType.LAZY)
 	private List<Stands> stands;
@@ -43,12 +42,6 @@ public class Stadium
 	public void setLocation(String location) {
 		this.location = location;
 	}
-	public int getCapacity() {
-		return capacity;
-	}
-	public void setCapacity(int capacity) {
-		this.capacity = capacity;
-	}
 	public LocalDate getCreatedAt() {
 		return createdAt;
 	}
@@ -60,6 +53,12 @@ public class Stadium
 	}
 	public void setUpdatedAt(LocalDate updatedAt) {
 		this.updatedAt = updatedAt;
+	}
+	public List<Stands> getStands() {
+		return stands;
+	}
+	public void setStands(List<Stands> stands) {
+		this.stands = stands;
 	}
 	
 	
