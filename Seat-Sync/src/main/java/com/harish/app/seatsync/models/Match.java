@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -22,7 +23,8 @@ public class Match
 	private LocalDateTime matchEndTime;
 	private String matchStatus;
 	private String bookingStatus;
-	
+	@ManyToOne
+	private Stadium stadium;
 	
 	public long getId() {
 		return id;
@@ -65,6 +67,14 @@ public class Match
 	}
 	public void setBookingStatus(String bookingStatus) {
 		this.bookingStatus = bookingStatus;
+	}
+	public void setStadium(Stadium stadium)
+	{
+		this.stadium=stadium;
+	}	
+	public Stadium getStadium()
+	{
+		return stadium;
 	}
 	
 	
