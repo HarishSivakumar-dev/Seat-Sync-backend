@@ -9,5 +9,9 @@ import com.harish.app.seatsync.models.Stadium;
 
 public interface MatchesRepo extends JpaRepository<Match, Long>
 {
-	Optional<Match> findByStadiumAndMatchStartTimeBetween(Stadium std, LocalDateTime start, LocalDateTime end);
+	Optional<Match> findByStadiumAndMatchStartTimeLessThanAndMatchEndTimeGreaterThan(
+		    														Stadium stadium,
+		    														LocalDateTime newEndTime,
+		    														LocalDateTime newStartTime
+																				);
 }
