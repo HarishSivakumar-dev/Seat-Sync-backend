@@ -1,6 +1,7 @@
 package com.harish.app.seatsync.services;
 
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -8,12 +9,15 @@ import org.springframework.stereotype.Service;
 import com.harish.app.seatsync.dtos.MatchDetailsDto;
 import com.harish.app.seatsync.dtos.SeatBookingDetailsDto;
 import com.harish.app.seatsync.dtos.SeatDetailsDto;
+import com.harish.app.seatsync.models.Bookings;
 import com.harish.app.seatsync.models.Match;
+import com.harish.app.seatsync.models.Seats;
 import com.harish.app.seatsync.models.User;
 import com.harish.app.seatsync.repos.BookingRepo;
 import com.harish.app.seatsync.repos.MatchesRepo;
 import com.harish.app.seatsync.repos.SeatRepo;
 import com.harish.app.seatsync.repos.UserDetailsRepo;
+import jakarta.transaction.Transactional;
 
 
 @Service
@@ -75,7 +79,7 @@ public class BookingService
 									 .toList();
 		return st;
 	}
-	public String lockSeatTemporary(int seatId)
+	public String lockSeatTemporary(String seatNo)
 	{
 		String s =SecurityContextHolder.getContext().getAuthentication().getName();
 		User ur= usr.findByUserName(s);
@@ -85,7 +89,7 @@ public class BookingService
 		}
 		else
 		{
-			boolean res= redis.opsForValue().setIfAbsent("SEAT"+seatId, ur.getUserId(), Duration.ofMinutes(5));
+			boolean res= redis.opsForValue().setIfAbsent("SEAT"+seatNo, ur.getUserId(), Duration.ofMinutes(5));
 			if(res)
 			{
 				return "SEAT RESERVED TEMPORARILY";
@@ -96,9 +100,40 @@ public class BookingService
 			}
 		}
 	}
+	@Transactional
 	public String bookSeatForMatches(SeatBookingDetailsDto dto)
 	{
-		return null;
+		User ur= usr.findByUserName(SecurityContextHolder.getContext().getAuthentication().getName());
+		Object ob= redis.opsForValue().get("SEAT"+dto.getSeatNumber());
+		
+		if(ob==null || !((Long)ob).equals(ur.getUserId()))
+		{
+			return "Redirect";
+		}
+		else
+		{
+			Seats s= seat.findBySeatNumber(dto.getSeatNumber());
+			if(!s.isAvailable())
+			{
+				return "NOT AVAILABLE";
+			}
+			else
+			{
+				s.setAvailable(false);	
+			}
+					
+			Bookings bk= new Bookings();
+			bk.setBookingStatus("BOOKED");
+			bk.setBookingTime(LocalDateTime.now());
+			bk.setSeatId(s);
+			bk.setUserId(ur);
+					
+			seat.save(s);
+			repo.save(bk);
+			
+			return "BOOKED"; 
+		}
+		
 	}
 	
 }
