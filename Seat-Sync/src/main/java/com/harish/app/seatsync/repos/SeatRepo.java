@@ -11,5 +11,7 @@ public interface SeatRepo extends JpaRepository<Seats, Integer>
 {
 
 	List<Seats> findByMatchId(Match m);
+	
+	Seats findBySeatNumber(String seatNo);
 
 }
