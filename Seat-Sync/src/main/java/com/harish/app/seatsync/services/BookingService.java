@@ -19,7 +19,6 @@ import com.harish.app.seatsync.repos.SeatRepo;
 import com.harish.app.seatsync.repos.UserDetailsRepo;
 import jakarta.transaction.Transactional;
 
-
 @Service
 public class BookingService
 {
@@ -121,13 +120,13 @@ public class BookingService
 			{
 				s.setAvailable(false);	
 			}
-					
+			
 			Bookings bk= new Bookings();
 			bk.setBookingStatus("BOOKED");
 			bk.setBookingTime(LocalDateTime.now());
 			bk.setSeatId(s);
 			bk.setUserId(ur);
-					
+				
 			seat.save(s);
 			repo.save(bk);
 			
