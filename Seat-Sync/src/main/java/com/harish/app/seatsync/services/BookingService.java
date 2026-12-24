@@ -78,6 +78,7 @@ public class BookingService
 									 .toList();
 		return st;
 	}
+	
 	public String lockSeatTemporary(String seatNo)
 	{
 		String s =SecurityContextHolder.getContext().getAuthentication().getName();
@@ -99,6 +100,7 @@ public class BookingService
 			}
 		}
 	}
+	
 	@Transactional
 	public String bookSeatForMatches(SeatBookingDetailsDto dto)
 	{
